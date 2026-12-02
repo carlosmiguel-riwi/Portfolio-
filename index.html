@@ -55,6 +55,12 @@
         </div>
     </div>
 
+    <div class="project-filters" role="group" aria-label="Filtrar proyectos">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-filter="riwi" aria-pressed="false">Riwi</button>
+        <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Personales</button>
+    </div>
+
     <div id="status" class="status" role="status" aria-live="polite"></div>
 
     <div class="row g-4" id="grid"></div>
@@ -94,6 +100,13 @@
                 <div class="mb-3">
                     <label for="f-desc" class="form-label">Descripción corta (opcional)</label>
                     <input type="text" class="form-control" id="f-desc" maxlength="120">
+                </div>
+                <div class="mb-3">
+                    <label for="f-category" class="form-label">Categoría</label>
+                    <select class="form-select" id="f-category">
+                        <option value="personal">Personal</option>
+                        <option value="riwi">Riwi</option>
+                    </select>
                 </div>
                 <div class="mb-2">
                     <label for="f-cover" class="form-label">Portada</label>

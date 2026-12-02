@@ -103,6 +103,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, .form-control:focus-
 }
 .projects h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin: 0; }
 .projects-count { color: var(--muted); margin: 4px 0 0; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 22px; }
+.filter-btn {
+    border: 1px solid rgba(220, 205, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(220, 205, 255, 0.06);
+    color: var(--text);
+    padding: 8px 18px;
+    font: inherit;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--sun); border-color: var(--sun); color: #2a1600; }
 .status { min-height: 1.6em; margin-bottom: 18px; color: var(--sun); font-weight: 500; }
 .status.error { color: #ff9b9b; }
 
@@ -135,6 +147,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, .form-control:focus-
     border-radius: 0 var(--radius) var(--radius) var(--radius);
     padding: 16px;
     box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.7);
+}
+.folder-category {
+    align-self: flex-start;
+    background: rgba(74, 42, 149, 0.12);
+    border-radius: 999px;
+    color: #4a2a95;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 3px 10px;
 }
 .folder-paper {
     aspect-ratio: 16 / 10;

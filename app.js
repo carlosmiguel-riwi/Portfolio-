@@ -8,17 +8,28 @@
     // Para cambiar una descripción o poner portada, edita aquí
     // (por ejemplo: cover: 'img/equalyz.webp' con la imagen dentro de la carpeta img/).
     const DEFAULT_PROJECTS = [
-        { id: 'rueda-libre', name: 'Rueda libre', url: 'https://carlosmiguel-riwi.github.io/rueda-libre/', description: '', cover: '' },
-        { id: 'equalyz', name: 'Equalyz', url: 'https://carlosmiguel-riwi.github.io/Equalyz/', description: 'Comparador del costo real de productos en Colombia.', cover: '' },
-        { id: 'conferencia', name: 'Conferencia', url: 'https://carlosmiguel-riwi.github.io/conferencia/', description: 'Página de una sala de conferencias.', cover: '' },
-        { id: 'portafolio', name: 'Portafolio', url: 'https://carlosmiguel-riwi.github.io/portafolio/', description: 'Mi portafolio personal.', cover: '' },
-        { id: 'cv', name: 'CV', url: 'https://carlosmiguel-riwi.github.io/cv/', description: 'Mi hoja de vida en línea.', cover: '' },
-        { id: 'libreria-bootstrap', name: 'Librería Bootstrap', url: 'https://c8-quasar.github.io/libreria_bootstrap/', description: '', cover: '' },
-        { id: 'botones', name: 'Botones', url: 'https://carlosmiguel-riwi.github.io/Botones/', description: 'Librería de botones con HTML y CSS.', cover: '' },
-        { id: 'kfc', name: 'KFC', url: 'https://carlosmiguel-riwi.github.io/KFC/', description: '', cover: '' },
-        { id: 'formulario', name: 'Formulario', url: 'https://carlosmiguel-riwi.github.io/Formulario/', description: '', cover: '' },
-        { id: 'brainstorm', name: 'Brainstorm', url: 'https://carlosmiguel-riwi.github.io/brainstorm/', description: '', cover: '' }
+        { id: 'rueda-libre', name: 'Rueda libre', url: 'https://carlosmiguel-riwi.github.io/rueda-libre/', description: '', cover: '', category: 'personal' },
+        { id: 'equalyz', name: 'Equalyz', url: 'https://carlosmiguel-riwi.github.io/Equalyz/', description: 'Comparador del costo real de productos en Colombia.', cover: '', category: 'personal' },
+        { id: 'conferencia', name: 'Conferencia', url: 'https://carlosmiguel-riwi.github.io/conferencia/', description: 'Página de una sala de conferencias.', cover: '', category: 'personal' },
+        { id: 'portafolio', name: 'Portafolio', url: 'https://carlosmiguel-riwi.github.io/portafolio/', description: 'Mi portafolio personal.', cover: '', category: 'personal' },
+        { id: 'cv', name: 'CV', url: 'https://carlosmiguel-riwi.github.io/cv/', description: 'Mi hoja de vida en línea.', cover: '', category: 'personal' },
+        { id: 'libreria-bootstrap', name: 'Librería Bootstrap', url: 'https://c8-quasar.github.io/libreria_bootstrap/', description: '', cover: '', category: 'personal' },
+        { id: 'botones', name: 'Botones', url: 'https://carlosmiguel-riwi.github.io/Botones/', description: 'Librería de botones con HTML y CSS.', cover: '', category: 'personal' },
+        { id: 'kfc', name: 'KFC', url: 'https://carlosmiguel-riwi.github.io/KFC/', description: '', cover: '', category: 'personal' },
+        { id: 'formulario', name: 'Formulario', url: 'https://carlosmiguel-riwi.github.io/Formulario/', description: '', cover: '', category: 'personal' },
+        { id: 'brainstorm', name: 'Brainstorm', url: 'https://carlosmiguel-riwi.github.io/brainstorm/', description: '', cover: '', category: 'personal' },
+        { id: 'riwi-javascript', name: 'JavaScript', url: 'https://github.com/carlosmiguel-riwi/JavaScript', description: 'Ejercicios y proyectos de JavaScript.', cover: '', category: 'riwi' },
+        { id: 'riwi-rueda-libre', name: 'Rueda Libre', url: 'https://github.com/carlosmiguel-riwi/rueda-libre.git', description: 'Repositorio del proyecto Rueda Libre.', cover: '', category: 'riwi' },
+        { id: 'riwi-algoritmia', name: 'Riwi Algoritmia', url: 'https://github.com/carlosmiguel-riwi/Riwi-Algoritmia.git', description: 'Ejercicios de algoritmia.', cover: '', category: 'riwi' },
+        { id: 'riwi-ia', name: 'Riwi IA', url: 'https://github.com/carlosmiguel-riwi/Riwi-IA.git', description: 'Proyectos y ejercicios de inteligencia artificial.', cover: '', category: 'riwi' },
+        { id: 'hesoyam-pixel', name: 'Hesoyam Pixel', url: 'https://github.com/carlosmiguel-riwi/hesoyam_pixel.git', description: 'Proyecto Hesoyam Pixel.', cover: '', category: 'riwi' },
+        { id: 'riwi-gymapp', name: 'Gymapp', url: 'https://github.com/carlosmiguel-riwi/gymapp.git', description: 'Aplicación de gimnasio.', cover: '', category: 'riwi' },
+        { id: 'riwi-portfolio', name: 'Portfolio', url: 'https://github.com/carlosmiguel-riwi/Portfolio-.git', description: 'Repositorio de este portafolio.', cover: '', category: 'riwi' }
     ];
+
+    DEFAULT_PROJECTS.forEach((project) => {
+        project.cover = `img/projects/${project.id}.svg`;
+    });
 
     const grid = document.getElementById('grid');
     const countEl = document.getElementById('count');
@@ -30,6 +41,7 @@
     const fName = document.getElementById('f-name');
     const fUrl = document.getElementById('f-url');
     const fDesc = document.getElementById('f-desc');
+    const fCategory = document.getElementById('f-category');
     const fCover = document.getElementById('f-cover');
     const fCoverUrl = document.getElementById('f-cover-url');
     const previewBox = document.getElementById('cover-preview');
@@ -39,6 +51,7 @@
     let local = [];     // guardadas en este navegador
     let editingId = null;
     let pendingCover = ''; // portada lista para guardar (data URL o ruta)
+    let activeFilter = 'all';
 
     /* ---------- utilidades ---------- */
     const newId = () =>
@@ -60,7 +73,8 @@
         name: String(p.name || '').slice(0, 60),
         url: p.url && isHttp(p.url) ? String(p.url) : '',
         description: String(p.description || '').slice(0, 120),
-        cover: String(p.cover || '')
+        cover: String(p.cover || ''),
+        category: p.category === 'riwi' ? 'riwi' : 'personal'
     });
 
     const safeCover = (c) => (/^data:image\//.test(c) || isHttp(c) || /^[\w./-]+$/.test(c)) ? c : '';
@@ -111,6 +125,10 @@
         tab.className = 'folder-tab';
         tab.textContent = p.name;
 
+        const category = document.createElement('span');
+        category.className = 'folder-category';
+        category.textContent = p.category === 'riwi' ? 'Riwi' : 'Personal';
+
         const body = document.createElement('div');
         body.className = 'folder-body';
 
@@ -159,7 +177,7 @@
             actions.append(edit, del);
         }
 
-        body.append(paper, desc, actions);
+        body.append(category, paper, desc, actions);
         folder.append(tab, body);
         col.append(folder);
         return col;
@@ -167,23 +185,25 @@
 
     function render() {
         grid.replaceChildren();
-        published.forEach((p) => grid.append(folderCard(p, false)));
-        local.forEach((p) => grid.append(folderCard(p, true)));
+        const projects = [...published, ...local].filter((p) => activeFilter === 'all' || p.category === activeFilter);
+        projects.forEach((p) => grid.append(folderCard(p, local.some((item) => item.id === p.id))));
 
-        const addCol = document.createElement('div');
-        addCol.className = 'col-12 col-md-6 col-lg-4';
-        const addBtn = document.createElement('button');
-        addBtn.type = 'button';
-        addBtn.className = 'folder-add';
-        addBtn.innerHTML = '<span aria-hidden="true">+</span>Nueva carpeta';
-        addBtn.addEventListener('click', () => openForm());
-        addCol.append(addBtn);
-        grid.append(addCol);
+        if (activeFilter !== 'riwi') {
+            const addCol = document.createElement('div');
+            addCol.className = 'col-12 col-md-6 col-lg-4';
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'folder-add';
+            addBtn.innerHTML = '<span aria-hidden="true">+</span>Nueva carpeta';
+            addBtn.addEventListener('click', () => openForm());
+            addCol.append(addBtn);
+            grid.append(addCol);
+        }
 
-        const total = published.length + local.length;
+        const total = projects.length;
         countEl.textContent = total === 0
-            ? 'Todavía no hay carpetas. Crea la primera.'
-            : total + (total === 1 ? ' proyecto guardado' : ' proyectos guardados');
+            ? 'Todavía no hay proyectos en esta categoría.'
+            : total + (total === 1 ? ' proyecto' : ' proyectos');
     }
 
     /* ---------- formulario ---------- */
@@ -210,8 +230,9 @@
             fName.value = item.name;
             fUrl.value = item.url;
             fDesc.value = item.description;
+            fCategory.value = item.category;
             if (item.cover) showPreview(item.cover);
-        }
+        } else fCategory.value = activeFilter === 'riwi' ? 'riwi' : 'personal';
         modal.show();
     }
 
@@ -274,7 +295,8 @@
             name,
             url,
             description: fDesc.value.trim(),
-            cover: pendingCover || (isHttp(coverUrl) ? coverUrl : '')
+            cover: pendingCover || (isHttp(coverUrl) ? coverUrl : ''),
+            category: fCategory.value
         };
 
         const previous = local.slice();
@@ -297,6 +319,18 @@
 
     /* ---------- exportar / importar ---------- */
     document.getElementById('btn-new').addEventListener('click', () => openForm());
+
+    document.querySelectorAll('[data-filter]').forEach((button) => {
+        button.addEventListener('click', () => {
+            activeFilter = button.dataset.filter;
+            document.querySelectorAll('[data-filter]').forEach((filterButton) => {
+                const selected = filterButton === button;
+                filterButton.classList.toggle('active', selected);
+                filterButton.setAttribute('aria-pressed', String(selected));
+            });
+            render();
+        });
+    });
 
     document.getElementById('btn-export').addEventListener('click', () => {
         const all = [...published, ...local];

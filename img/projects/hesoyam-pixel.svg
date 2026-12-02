@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustración de Hesoyam Pixel">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f47d75"/><stop offset="1" stop-color="#ae4eca"/></linearGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#fff" opacity=".15"/></pattern></defs>
+<rect width="800" height="500" rx="34" fill="url(#bg)"/><rect width="800" height="500" rx="34" fill="url(#dots)"/>
+<circle cx="650" cy="112" r="150" fill="#fff" opacity=".08"/><circle cx="122" cy="415" r="160" fill="#160c38" opacity=".12"/>
+<g transform="translate(420 235)" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".94"><path d="M-68-70h34v34h-34zm34 34h34v34h-34zm34-34h34v34H0zm34 34h34v34H34zM-68 0h34v34h-34zm34 34h34v34h-34zm34-34h34v34H0zm34 34h34v34H34z"/></g>
+<path d="M55 386h690" stroke="#fff" stroke-width="2" opacity=".28"/><text x="58" y="445" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="700">Hesoyam Pixel</text>
+</svg>
